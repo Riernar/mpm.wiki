@@ -20,6 +20,8 @@ MPM enriches the modpack representation used by curse by adding **packmodes**. P
 
 There is a special packmodes, named `server`. It always exists, and all packmodes implicitely depends on `server`. Why ? Because in your modpack, there is a set of mods you *must* have in order to connect to a server. This is the `server` packmode.
 
+Packmodes are used to distinguish between client-only mods and server mods, to have a LITE version of your modpack, and more. You can fine-grain the client configuration, for instance by grouping JEI addons in a packmodes, or ambiance mods into one, so that players can choose what they want.
+
 Packmodes are remembered when you update a snapshot (see below), so you only have to assign a mods or an overrides once.
 
 
