@@ -1,36 +1,24 @@
 # Welcome
-Welcome to the documentation for Minecraft Pack Manager (MPM) !
+Welcome to the documentation for the Minecraft Pack Manager (MPM) !
 
-Below, you will find the main ideas behind using MPM. There is also dedicates guide on the sidebar, for:
-+ pack makers
-+ server owners
-+ players
+Concepts useful for using MPM are documented on the [Concepts](concepts) page. The general workflow for using MPM is documented below. It explains how MPM works.
 
-Check out the section(s) that interest you !
+There are also several guides targeted at different users:
++ [Pack maker guide](pack_guide)
++ [Server owner guide](server_guide)
++ [Player guide](player_guide)
 
-# MPM Concepts
-## Mods and Overrides
-Modpacks are made from mods, and additional files. Following the terminology used in the cursefore format, any additional file is called an **override**. It can be a mod's config file, a CraftTweaker script or anything else, really.
+The MPM commands are documented on the page [Commands](commands). You can also use the integrated documentation using `./mpm.py -h`
 
-**Mods** are mods _which are available on curseforge_. MPM actually depends on the curseforge service and just downloads mods from them. If you include mods in you modpack that are not available on curseforge, the Curse/Twitch App handles them as overrides, and so does MPM.
+# Introduction
+MPM is a utility to create, release and update packs easily, that works on top of the Curse/Twich app. The main features are:
+- Easy modpack variants (e.g. a LITE version)
+- Easy modpack release (both server files and modpack zip)
+- Easy server update in a single command
+- Automated modpack update upon launch
+- Fine-grained modpack customization by end players
 
-## Packmodes
-
-MPM enriches the modpack representation used by curse by adding **packmodes**. Packmodes are simply a set of mods and overrides that are related together. Packmodes can depend on another packmode, meaning they include everything their parent packmodes has.
-
-There is a special packmodes, named `server`. It always exists, and all packmodes implicitely depends on `server`. Why ? Because in your modpack, there is a set of mods you *must* have in order to connect to a server. This is the `server` packmode.
-
-Packmodes are used to distinguish between client-only mods and server mods, to have a LITE version of your modpack, and more. You can fine-grain the client configuration, for instance by grouping JEI addons in a packmodes, or ambiance mods into one, so that players can choose what they want.
-
-Packmodes are remembered when you update a snapshot (see below), so you only have to assign a mods or an overrides once.
-
-
-## Snapshots
-Snapshot is the name of the augmented representation MPM creates from a zip files exported by the Curse/Twitch App. It is also a zip file, very much alike the original, but with additional files. They contains the information about which mods and overrides belong to which packmodes, for instance.
-
-They are created using the command `./mpm.py snapshot CURSE_ZIP SNAPSHOT_PATH`.
-
-
+Most of those functionalities rely on **packmodes** (see [Concepts](concepts)).
 
 # MPM Workflow
 MPM augments the format of the curse app. You have to develop your pack in the curse app, and then export it to a zip file, using the "export" functionality. Then, MPM comes into play.
@@ -38,20 +26,33 @@ MPM augments the format of the curse app. You have to develop your pack in the c
 The following diagram shows how MPM is used:
 
 ```
-                                        mpm.py release
-                                      ┌────────────────> curse zip or server files
-           mpm.py snapshot            │
-Curse zip ────────────────> MPM's snapshot
+                                                        mpm.py release serverfiles
+                                                       ┌──────────────────────────> server files
+                                        mpm.py release │
+                                      ┌────────────────┤
+           mpm.py snapshot            │                │
+Curse zip ────────────────> MPM's snapshot             └────────────────────> curse zip
+                                      │                 mpm.py release curse
+                                      │
                                       │
                                       └────────────────> modpack update (including remote server)
                                         mpm.py update
 ```
-## Releases
-You might wonder why you start from a Curse zip, only to go back to a curse zip. In between, you have packmodes, meaning you can assign some mods to a "LITE" packmode, some others to a "full" packmode, and then have a single modpack developpement instance for both your LITE modpack and full-fledged modpack. They share configurations and everything, the LITE version just removes a bunch of things.
 
-Releases subcommands can also be used to generate the server files for your modpack, with only some packmodes. You want to exclude all client-only mods ? Just create the serverfiles for the packmode "server", and none of them are included ! (that is even the default behavior for a serverfiles releas)
+## Snapshot
+The first step is always to create a snapshot with mpm. This augments the modpack representation with more informations that MPM needs, such as packmodes.
+
+## Releases
+This step is for created the server files or the zip file to submit to curse and/or give to player for installing the pack. If you wonder what you gain by starting with a curse zip and then use MPM only to go back to a curse zip, the answer is: packmodes, server files, and easy updates.
+
+Once all mods have been assigned to a packmode by creating a snapshot, MPM can create a curse zip using only a subset of the packmodes. This allows make your complete and LITE pack in the same profile in teh twicth app, and let MPM handle which mods goes into which variant.
+
+MPM can create in a single command the serverfiles for your pack, with the actual mods' jar in it, and only including mods that should be on the server (either because they are required, or because they are server-side only).
+
 
 ## Updates
-Using it's format, MPM can update client just before the pack starts in an intelligent manner. MPM supports updating from an http server, for instance you github master branch for the pack. It also only updates the files that needs to be, mods or overrides, so the update is quicker than re-installing the pack.
+Finally, MPM can update a remote server (using FTP) in a single command, update a client's pack upon launch (useful for those who have MultiMC) and can update to a remote version, e.g. a github repository. That way, players' instances are always in sync with your server, and they don't have to do a thing.
 
-So you can have a github page with you pack release, and when you merge your work in a specific branch, all clients will automatically update to the latest version. What about your server ? You run the update command on the server, and it is updated remotely. It's that easy.
+Updates are efficient. Only mods that needs to be removed, updated or added are changed, and only overrides that were actually modified are changed. The version comparison allows for small overhead when launching the pack.
+
+It also means clients can add mods beside MPM: MPM won't touch those, because they were not added by MPM.
