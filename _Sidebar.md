@@ -1,10 +1,12 @@
 - [Home](Home)
-- [Concepts](concepts.md)
+- [Concepts](Concepts)
 - Guides
-    - Pack maker guide
-    - Server owner guide
-    - player guide
-- Commands
-    - snapshot
-    - release
-    - update
+    - [Pack maker guide](Pack_maker_guide)
+    - [Server owner guide](Server_owner_guide)
+    - [Player guide](Player_guide)
+- [Commands](Commands)
+    - [`mpm snapshot`](Snapshot)
+    - [`mpm release`](Release)
+        + [`mpm release curse`](Curse)
+        + [`mpm release serverfiles`](Serverfiles)
+    - [`mpm update`](Update)

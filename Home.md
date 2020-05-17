@@ -1,12 +1,12 @@
 # Welcome
 Welcome to the documentation for the Minecraft Pack Manager (MPM) !
 
-Concepts useful for using MPM are documented on the [Concepts](concepts) page. The general workflow for using MPM is documented below. It explains how MPM works.
+Concepts useful for using MPM are documented on the [Concepts](Concepts) page. The general workflow for using MPM is documented below. It explains how MPM works.
 
 There are also several guides targeted at different users:
-+ [Pack maker guide](pack_guide)
-+ [Server owner guide](server_guide)
-+ [Player guide](player_guide)
++ [Pack maker guide](Pack_maker_guide)
++ [Server owner guide](Server_owner_guide)
++ [Player guide](Player_guide)
 
 The MPM commands are documented on the page [Commands](commands). You can also use the integrated documentation using `./mpm.py -h`
 
