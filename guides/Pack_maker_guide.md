@@ -1,0 +1,1 @@
+This guides assumes familiarity with important [Concepts](Concepts). If you are not familiar with that, read the page first.
