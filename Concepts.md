@@ -15,6 +15,8 @@ There is a special packmode named `server`, that always exists. All packmodes im
 
 > If you have server-side only mods, or mods that could be absent from a client and still allow it to connect, you can put them in another packmode
 
+> Packmode name must contain only letters or `-`. No other characters are allowed
+
 ### Modpack
 The collection of mods and overrides that are in any packmode. 
 
