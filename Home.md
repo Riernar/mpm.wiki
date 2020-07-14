@@ -1,5 +1,16 @@
-# Welcome
+# Introduction
 Welcome to the documentation for the Minecraft Pack Manager (MPM) !
+
+MPM is a utility to create, release and update minecraft modpacks easily, that works on top of the Curse/Twich app (and forge). The main features are:
+- Easy modpack variants (e.g. a LITE version)
+- Easy modpack release (both server files and modpack zip)
+- Easy server update in a single command
+- Automated modpack update upon launch
+- Fine-grained modpack customization by end players
+
+Most of those functionalities rely on **packmodes** (see [Concepts](concepts)).
+
+# Tutorials
 
 Concepts useful for using MPM are documented on the [Concepts](Concepts) page. The general workflow for using MPM is documented below. It explains how MPM works.
 
@@ -9,16 +20,6 @@ There are also several guides targeted at different users:
 + [Player guide](Player_guide)
 
 The MPM commands are documented on the page [Commands](commands). You can also use the integrated documentation using `./mpm.py -h`
-
-# Introduction
-MPM is a utility to create, release and update packs easily, that works on top of the Curse/Twich app. The main features are:
-- Easy modpack variants (e.g. a LITE version)
-- Easy modpack release (both server files and modpack zip)
-- Easy server update in a single command
-- Automated modpack update upon launch
-- Fine-grained modpack customization by end players
-
-Most of those functionalities rely on **packmodes** (see [Concepts](concepts)).
 
 # MPM Workflow
 MPM augments the format of the curse app. You have to develop your pack in the curse app, and then export it to a zip file, using the "export" functionality. Then, MPM comes into play.
