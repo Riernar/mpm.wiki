@@ -5,7 +5,7 @@ MPM is a utility to create, release and update minecraft modpacks easily, that w
 - Easy modpack variants (e.g. a LITE version)
 - Easy modpack release (both server files and modpack zip)
 - Easy server update in a single command
-- Automated modpack update upon launch
+- Automated modpack update upon launch (e.g. in MultiMC)
 - Fine-grained modpack customization by end players
 
 Most of those functionalities rely on **packmodes** (see [Concepts](concepts)).
